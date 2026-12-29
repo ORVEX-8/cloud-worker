@@ -1,0 +1,17 @@
+name: trial
+on:
+  workflow_dispatch:
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report machine
+        run: |
+          echo "=== CPU ==="; nproc; lscpu | head -5
+          echo "=== RAM ==="; free -h
+          echo "=== DISK ==="; df -h /
+          echo "=== OS ==="; uname -a
+          python3 -c "import time; s=0
+          t=time.time()
+          for i in range(20000000): s+=i*i
+          print('python loop seconds:', round(time.time()-t,2), 'sum digits:', len(str(s)))"
