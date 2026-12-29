@@ -32,17 +32,17 @@ jobs:
       - name: Prompt 1 - English beam calculation
         run: |
           start=$(date +%s)
-          ollama run qwen3:4b 'A simply supported beam has a span of 6 m and carries a uniform load of 10 kN/m. Calculate the reactions, maximum shear force, and maximum bending moment. Show the formulas. Be concise.'
+          ollama run qwen3:4b 'A simply supported beam has a span of 6 m and carries a uniform load of 10 kN/m. Calculate the reactions, maximum shear force, and maximum bending moment. Show the formulas. Be concise. /no_think'
           echo "Elapsed: $(( $(date +%s) - start )) seconds"
 
       - name: Prompt 2 - Arabic torsion explanation
         run: |
           start=$(date +%s)
-          ollama run qwen3:4b 'اشرح باختصار الفرق بين الالتواء التوافقي والالتواء التوازني في الكمرات الخرسانية، بالعربية.'
+          ollama run qwen3:4b 'اشرح باختصار الفرق بين الالتواء التوافقي والالتواء التوازني في الكمرات الخرسانية، بالعربية. /no_think'
           echo "Elapsed: $(( $(date +%s) - start )) seconds"
 
       - name: Prompt 3 - Python bending moment function
         run: |
           start=$(date +%s)
-          ollama run qwen3:4b 'Write a Python function that returns the maximum bending moment of a simply supported beam under a uniform load, with a test. Code only.'
+          ollama run qwen3:4b 'Write a Python function that returns the maximum bending moment of a simply supported beam under a uniform load, with a test. Code only. /no_think'
           echo "Elapsed: $(( $(date +%s) - start )) seconds"
